@@ -93,7 +93,7 @@ Cette section contient le [journal](Journal/) de bord, le cahier des charges ain
 Cette [section](PCB/) contient le dossier de fabrication du PCB, les images de la carte fille ainsi que les fichiers du projet Altium.
 
 ### Plan de test
-- Plans de test électrique, informatique et mécanique du prototype.
+- Plans de test électrique, informatique et mécanique du prototype. (tous dans un même excel) 
 
 ### Schéma
 La section [Schematics](Schematics/) du dépôt GitHub contient les schémas suivants :
