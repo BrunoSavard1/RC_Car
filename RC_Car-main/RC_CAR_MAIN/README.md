@@ -1,4 +1,4 @@
-Projet 2 Mini voiture téléguidée
+## Projet 2 Mini voiture téléguidée
 
 Projet effectué par : Bruno Savard
 
