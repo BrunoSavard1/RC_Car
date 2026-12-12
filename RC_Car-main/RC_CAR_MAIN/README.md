@@ -1,100 +1,108 @@
-# CI3-Noeud-de-capteur-
+Projet 2 Mini voiture téléguidée
 
-Projet éffectué par: Bruno Savard et William Champagne
+Projet effectué par : Bruno Savard
 
-Ce projet consiste à concevoir un PCB avec des capteurs environnementaux. Ces capteurs permettent de recueillir des informations telles que la luminosité, l’humidité, la qualité de l’air et la température ambiante d’une pièce. Le tout doit être intégré dans un boîtier compact afin de pouvoir facilement le déplacer et l’utiliser dans différents environnements.
+Ce projet consiste à concevoir une carte fille destinée à être intégrée à une mini voiture téléguidée. Cette carte comprend un capteur BMI323 permettant de détecter l'inclinaison de la voiture et de désactiver automatiquement les moteurs lorsqu'un angle trop important est atteint. Le projet comprend également la conception d'un boîtier adapté ainsi que l'ajout de fonctionnalités supplémentaires, comme un système de verrouillage et une alarme sonore.
 
 
 ## Requis électriques
-- ESP32-C3-WROOM-02-N4 (MCU)
-- ENS160-BGLM (capteur de qualité de l’air)
-- SHT41AD1B-R2 (capteur de température et d’humidité)
-- VEML7700 (capteur d’éclairement lumineux)
-- Alimentation et programmation USB-C (5 V)
-- DEL NeoPixel 3535 (diagnostic/état global)
-- Bouton RESET (MCU)
+- ESP-WROOM (MCU)
+- BMI323 (accéléromètre et gyroscope)
+- Buzzer (alarme sonore)
+- DEL NeoPixel (indication de l'état du système)
+- Alimentation de la carte mère et de la carte fille
 
 ## Requis informatiques
-- Interface des trois capteurs par bus I²C
-- Programmation par USB-C
-- Plateforme Arduino
-- Plan de test du logiciel
+- Communication avec le BMI323 par bus I²C
+- Détection de l'inclinaison de la voiture
+- Désactivation automatique des moteurs lorsque l'angle dépasse le seuil prévu
+- Communication sans fil avec la manette (mode lock)
+- Programmation du ESP-WROOM
+
 
 ## Requis mécaniques
-- PCB de 50 × 50 mm
-- Vis M3
-- Boîtier
-- Accès aux capteurs et au port USB-C
-- Accès au bouton RESET à l’extérieur du boîtier
-- Boîtier compact et robuste
+- Carte fille compatible avec la carte mère existante
+- Connecteur entre la carte mère et la carte fille
+- Boîtier adapté à la mini voiture
+- Fixation des composants et de la batterie
+- Dimensions compatibles avec le châssis de la voiture
 
 ## Requis optionnels
-- Batterie LiPo
-- MOSFET PMOS (gestion de l’alimentation USB ou batterie)
-- Connecteur B2B-PH-K-S (si LiPo)
-- Circuit de recharge MCP73833-FCI/MF (si LiPo)
-- PDT DFT
+- Système de verrouillage de la voiture (mode lock)
+- Alarme sonore en cas de mouvement lorsque la voiture est verrouillée
+- Fonctionnalités supplémentaires contrôlées par la manette
 
 ### Matériel
-**1.** Boitier
+**1.** Boîtier
 
-**2.** PCB    
+**2.** PCB (carte fille)
+
+**3.** Breadboard (tests préliminaires du BMI323)
 
 ### Logiciel
-**1.** VsCode
-    - Extension PlatformIO
-        - Librairie de capteur: "Adafruit_VEML7700.h", "ScioSense_ENS160.h"
-        - Librairie bluetooth: <BLEDevice.h>, <BLEUtils.h>, <BLEServer.h>, <BLE2902.h>
+**1.** VS Code
+   - Extension PlatformIO
+   - Utilisé pour les premiers tests du BMI323 sur breadboard.
 
-**1.** Altium -> PCB 
-    - Librairie Celestial utilisée
-    - Librairie étudiante utilisée
+**2.** Arduino IDE
+   - Utilisé pour le développement du code final et fonctionnel sur la voiture.
+   - Librairie BMI323 : `7Semi_BMI323.h`
+   - Communication sans fil : `esp_now.h`, `WiFi.h`
+   - Communication I²C : `Wire.h`
+   - Gestion des données JSON : `ArduinoJson.h`
+   - Gestion des DEL NeoPixel : `Adafruit_NeoPixel.h`
+   - Gestion des moteurs et des fonctions de la voiture : `rc_car.h` (librairie personnalisée)
+   - Configuration du système : `user_define.h` (fichier personnalisé)
 
-**3.** Fusion 360 -> Modèle 3D 
+**3.** Altium Designer → Conception du PCB
+   - Librairie Celestial utilisée
+   - Librairie étudiante utilisée
+
+**4.** Onshape → Modélisation 3D du boîtier
 
 ### Limitations
-Le prototype actuel est limité à un affichage par port série ou bluetooth.
+Le prototype actuel présente quelques limitations mécaniques et électriques. La batterie n'est pas parfaitement retenue dans son boîtier et peut se déplacer lorsque la voiture est inclinée. Le circuit de commande du buzzer pourrait également être amélioré. Finalement, l'absence de points de test sur les lignes SDA et SCL rend le dépannage du BMI323 plus difficile.
 
 ## Structure
 
 ### 3DModels
-Cette section regroupe les [modèles 3D](<3DModels/>) nécessaires pour la fabrication et la manufacturation du PCB et du support associé à ce même PCB.
+Cette section regroupe les [modèles 3D](3DModels/) utilisés pour la conception du boîtier et l'intégration des composants dans la mini voiture.
 
-**1.** Modèle 3D de la [carte du PCB.](<3DModels/>)
+**1.** Modèle 3D de la [carte fille](3DModels/).
 
-![Carte PCB](3DModels/PCB/pcbdessus.png "Carte PCB")
+![Carte fille](3DModels/PCB/Dessus.png "Carte fille")
 
-**2.** Modèle 3D du [support](<3DModels/>) pour la carte du tableau de bord et le raspberry pi. 
+**2.** Modèle 3D du [boîtier](3DModels/).
 
-![Support](3DModels/Boitier/boitiersc.png "Support")
+![Boîtier](3DModels/Boitier/boitiersc.png "Boîtier")
 
 ### Code
-Cette section contient les fichiers code du [ESP32](<Code/>)
-- #### ESP32
+Cette section contient les fichiers de programmation du [ESP-WROOM](Code/).
 
-**main.cpp** Code gérant l'obtention des données des capteurs et la communication avec le port série ou bluetooth. Se trouve dans: `Code/CI3_NoeudCapteurs_WCBS/src`
+**1.** Code Arduino IDE : programme principal permettant de gérer les fonctionnalités de la voiture, notamment la lecture du BMI323, la commande des moteurs, le système de verrouillage et l'alarme sonore.
+
+**2.** Tests préliminaires : fichiers utilisés pour tester le BMI323 sur breadboard avec PlatformIO.
 
 ### Datasheets
-Cette section contient les diverses [datasheets](<Datasheets/>) utilisées pour la conception du schéma électrique. 
+Cette section contient les différentes [datasheets](Datasheets/) des composants utilisés pour la conception du circuit électrique, notamment le BMI323 et les autres composants de la carte fille.
 
 ### Journal
-
-Cette section contient le [journal](<Journal/>) de bord, le cahier des charges ainsi que le post mortem.
+Cette section contient le [journal](Journal/) de bord, le cahier des charges ainsi que le post-mortem du projet.
 
 ### PCB
-Cette [section](<PCB/>) contient le pdf de projet du PCB, des images du PCB ainsi que les fichiers de projet.     
+Cette [section](PCB/) contient le dossier de fabrication du PCB, les images de la carte fille ainsi que les fichiers du projet Altium.
 
 ### Plan de test
-- Plan de test électrique, informatique et mécanique complétés.
+- Plans de test électrique, informatique et mécanique du prototype.
 
 ### Schéma
-La section ["Schematics"](<Schematics/>) du dépôt github contient les schémas suivant : 
+La section [Schematics](Schematics/) du dépôt GitHub contient les schémas suivants :
 
-**1.** Schéma de concept 
+**1.** Schéma de concept
 
-**2.** Schéma électrique 
+**2.** Schéma électrique
 
-**3.** Ordinogramme 
+**3.** Ordinogramme
 
 ### Guides
 Cette section contient les [guides](<Guides/>) pour utilisateur et développeur.
