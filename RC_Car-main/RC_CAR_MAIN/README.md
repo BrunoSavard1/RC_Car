@@ -63,6 +63,13 @@ Ce projet consiste à concevoir une carte fille destinée à être intégrée à
 ### Limitations
 Le prototype actuel présente quelques limitations mécaniques et électriques. La batterie n'est pas parfaitement retenue dans son boîtier et peut se déplacer lorsque la voiture est inclinée. Le circuit de commande du buzzer pourrait également être amélioré. Finalement, l'absence de points de test sur les lignes SDA et SCL rend le dépannage du BMI323 plus difficile.
 
+### Fonctionnalités supplémentaires
+
+En plus des fonctionnalités prévues initialement, le prototype comprend quelques ajouts :
+
+- **Contrôle à deux joysticks :** permet de contrôler indépendamment les déplacements de la voiture à l'aide des deux joysticks de la manette.
+- **Indication de vitesse par NeoPixel :** la couleur de la DEL varie selon la vitesse et le sens de déplacement. Elle devient progressivement verte lorsque la voiture avance plus rapidement et bleu foncé lorsqu'elle recule plus rapidement.
+
 ## Structure
 
 ### 3DModels
