@@ -81,7 +81,7 @@ Cette section regroupe les [modèles 3D](3DModels/) utilisés pour la conception
 
 **2.** Modèle 3D du [boîtier](3DModels/).
 
-![Boîtier](3DModels/Boitier/boitiersc.png "Boîtier")
+![Boîtier](3DModels/Boitier/RC_Car_model3D.png "Boîtier")
 
 ### Code
 Cette section contient les fichiers de programmation du [ESP-WROOM](Code/).
